@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"golang.org/x/mod/semver"
+	"github.com/schollz/progressbar/v3"
 )
 
 type GHRelease struct {
@@ -58,6 +59,7 @@ func (r *GHRelease) Update(archiveName, destDir string) error {
 		return err
 	}
 
+	
 	tmpZip, err := os.CreateTemp("", "update-*.zip")
 	if err != nil {
 		return fmt.Errorf("create temp-file: %w", err)
@@ -73,7 +75,6 @@ func (r *GHRelease) Update(archiveName, destDir string) error {
 		return err
 	}
 
-	fmt.Printf("Updating to %s\n", r.TagName, destDir)
 	exePath, err := os.Executable()
 	if err != nil {
 		return fmt.Errorf("%v", err)
@@ -81,7 +82,7 @@ func (r *GHRelease) Update(archiveName, destDir string) error {
 	oldExePath := exePath + ".old"
 
 	if err := os.Remove(oldExePath); err != nil && !os.IsNotExist(err) {
-		return fmt.Errorf("delete old archiv %s: %w", oldExePath, err)
+		return fmt.Errorf("delete old archiv %s: %v", oldExePath, err)
 	}
 
 	err = os.Rename(exePath, oldExePath)
@@ -90,10 +91,10 @@ func (r *GHRelease) Update(archiveName, destDir string) error {
 	}
 
 	if err := r.unzipOverwriteAll(tmpPath, destDir); err != nil {
-		return fmt.Errorf("unzip file: %w", err)
+		return fmt.Errorf("unzip file: %v", err)
 	}
 
-	fmt.Println("Update is done successfully!\n")
+	// fmt.Println("Update is done successfully!\n")
 	return nil
 }
 
@@ -147,7 +148,13 @@ func (r *GHRelease) downloadFile(url string, dst *os.File) error {
 		return fmt.Errorf("%d", resp.StatusCode)
 	}
 
-	_, err = io.Copy(dst, resp.Body)
+	// _, err = io.Copy(dst, resp.Body)
+
+	bar := progressbar.DefaultBytes(resp.ContentLength,"downloading")
+
+	_, err = io.Copy(io.MultiWriter(dst, bar), resp.Body)
+	fmt.Println()
+
 	return err
 }
 

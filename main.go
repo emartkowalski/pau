@@ -9,7 +9,7 @@ import (
 	"pau/src/syntax"
 )
 
-var localVersion string = "v0.3.0"
+var localVersion string = "v0.1.0"
 
 func main() {
 
@@ -68,6 +68,7 @@ func main() {
 			fmt.Printf("%v\n", err)
 			os.Exit(1)
 		}
+		fmt.Printf("Updated %s --> %s\n", localVersion, rs.TagName)
 		os.Exit(0)
 
 	case "-h", "-help", "help":
