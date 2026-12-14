@@ -44,7 +44,7 @@ func main() {
 
 		case "./...":
 			localDir, _ := filepath.Abs(".")
-			err := filepath.WalkDir(".", func(fullPath string, file fs.DirEntry, err error) error {
+			err := filepath.WalkDir(localDir, func(fullPath string, file fs.DirEntry, err error) error {
 				if err != nil {
 					return err
 				}
@@ -64,8 +64,33 @@ func main() {
 				os.Exit(1)
 			}
 		default:
-			fmt.Println("option not suported")
-			os.Exit(0)
+			targetFile, err := filepath.Abs(os.Args[2])
+			if err != nil {
+				fmt.Println(err)
+				os.Exit(1)
+			}
+
+			file, err := os.Stat(targetFile)
+			if err != nil {
+				fmt.Printf("file not found %s\n", err)
+				os.Exit(1)
+			}
+
+			if file.IsDir() {
+				fmt.Printf("You forgive extention of file\n %q", targetFile)
+				os.Exit(0)
+			}
+
+			if !file.IsDir() {
+				// if filepath.Ext(abs) != ".pau" {
+				// 	fmt.Printf("it's not .pau file! %q", abs)
+				// 	os.Exit(1)
+				// }
+				generate_HTML_File(targetFile)
+				os.Exit(0)
+			}
+
+			os.Exit(1)
 		}
 
 	case "update", "-update":
