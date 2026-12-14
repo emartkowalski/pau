@@ -9,7 +9,7 @@ import (
 	"pau/src/syntax"
 )
 
-var localVersion string = "v0.1.0"
+var localVersion string = "v0.3.0"
 
 func main() {
 
@@ -77,7 +77,7 @@ func main() {
 			}
 
 			if file.IsDir() {
-				fmt.Printf("You forgive extention of file\n %q", targetFile)
+				fmt.Printf("You forgive a file\n %q", targetFile)
 				os.Exit(0)
 			}
 

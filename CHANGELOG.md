@@ -1,3 +1,10 @@
+# v0.3.0
+### Added
+- `pau run .`
+- `pau run ./...`
+- `pau run index.pau`
+- `pau -update` - Проверит и скачает последню версию
+
 # v0.2.0
 
 ### Added
