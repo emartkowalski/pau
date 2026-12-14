@@ -14,7 +14,7 @@ var localVersion string = "v0.1.0"
 func main() {
 
 	if len(os.Args) < 2 {
-		fmt.Printf("not enough arguments\n")
+		fmt.Printf("not enougth arguments\n")
 		os.Exit(1)
 	}
 
@@ -23,26 +23,50 @@ func main() {
 	switch subcomand {
 	case "run":
 		if len(os.Args) < 3 {
-			fmt.Printf("not enouth arguments\n")
+			fmt.Printf("not enougth arguments\n")
 			os.Exit(1)
 		}
 
-		pathDir := os.Args[2]
-		err := filepath.WalkDir(pathDir, func(path string, file fs.DirEntry, err error) error {
+		switch os.Args[2] {
+		case ".":
+			dir, err := os.ReadDir(".")
 			if err != nil {
-				return err
+				fmt.Println(err)
+				os.Exit(1)
 			}
 
-			if file.IsDir() == false && filepath.Ext(file.Name()) == ".pau" {
-				generate_HTML_File(path)
+			for _, file := range dir {
+				if !file.IsDir() && filepath.Ext(file.Name()) == ".pau" {
+					generate_HTML_File(file.Name())
+				}
 			}
+			os.Exit(0)
 
-			return nil
-		})
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
+		case "./...":
+			err := filepath.WalkDir(".", func(fullPath string, file fs.DirEntry, err error) error {
+				if err != nil {
+					return err
+				}
+
+				if file.IsDir() && fullPath != "." && strings.HasPrefix(file.Name(), ".") {
+					return fs.SkipDir
+				}
+
+				if !file.IsDir() && filepath.Ext(file.Name()) == ".pau" {
+					generate_HTML_File(fullPath)
+				}
+
+				return nil
+			})
+			if err != nil {
+				fmt.Println(err)
+				os.Exit(1)
+			}
+		default:
+			fmt.Println("option not suported")
+			os.Exit(0)
 		}
+
 	case "update", "-update":
 		exePath, err := os.Executable()
 		if err != nil {
@@ -87,15 +111,15 @@ func main() {
 
 }
 
-func generate_HTML_File(filepathPau string) {
+func generate_HTML_File(filePau string) {
 
-	content, err := os.ReadFile(filepathPau)
+	content, err := os.ReadFile(filePau)
 	if err != nil {
 		fmt.Printf("read file failed! %v\n", err)
 		os.Exit(1)
 	}
 	lexer := syntax.NewLexer(string(content))
-	parser := syntax.NewParser(lexer, filepathPau)
+	parser := syntax.NewParser(lexer, filePau)
 	nodes, err := parser.Parse()
 	if err != nil {
 		fmt.Printf("%v\n", err)
@@ -105,10 +129,10 @@ func generate_HTML_File(filepathPau string) {
 	// for _, node := range nodes {
 	// 	fmt.Print(node.String())
 	// }
-	ext := filepath.Ext(filepathPau)
-	newfilepathPau := strings.TrimSuffix(filepathPau, ext) + ".html"
+	ext := filepath.Ext(filePau)
+	fileHTML := strings.TrimSuffix(filePau, ext) + ".html"
 
-	file, err := os.Create(newfilepathPau)
+	file, err := os.Create(fileHTML)
 	if err != nil {
 		fmt.Println(err)
 		os.Exit(1)
@@ -122,6 +146,6 @@ func generate_HTML_File(filepathPau string) {
 			os.Exit(1)
 		}
 	}
-	fmt.Printf("done! %s\n", newfilepathPau)
+	fmt.Printf("done! %s\n", fileHTML)
 
 }
