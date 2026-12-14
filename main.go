@@ -43,12 +43,13 @@ func main() {
 			os.Exit(0)
 
 		case "./...":
+			localDir, _ := filepath.Abs(".")
 			err := filepath.WalkDir(".", func(fullPath string, file fs.DirEntry, err error) error {
 				if err != nil {
 					return err
 				}
 
-				if file.IsDir() && fullPath != "." && strings.HasPrefix(file.Name(), ".") {
+				if file.IsDir() && strings.HasPrefix(file.Name(), ".") {
 					return fs.SkipDir
 				}
 
