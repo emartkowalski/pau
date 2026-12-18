@@ -35,16 +35,44 @@ func (n *Node) String() string {
 
 	switch n.Type {
 	case TypeMainHead:
+	// #eeeeee #c9c9c9 #d3d3d3
 template :=
 `<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>package main</title>
     <style>
         body {
             font-family: Arial, sans-serif;
         }
+
+        code:not(pre code) {
+            background-color: #c9c9c9; 
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.95em;
+        }
+pre {
+    background-color: #c9c9c9;
+    color: #000000;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #cccccc;
+    overflow-x: auto;
+    font-family: Consolas, "Lucida Console", monospace;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+pre code {
+    font-family: inherit;
+    font-weight: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+}
     </style>
 </head>
 <body leftmargin="250" rightmargin="250" bgcolor="#d3d3d3">
