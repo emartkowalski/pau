@@ -109,7 +109,7 @@ pre code {
 		return sb.String()
 
 	case TypeTextLine:
-		return "	" + "<p>" + n.NodeTextLine.Line + "</p>\n"
+		return "	" + "<p><b>" + n.NodeTextLine.Line + "</b></p>\n"
 	case TypeA:
 		return `<a href="` + n.NodeA.Link + `">` + n.NodeA.TitleOfLink + `</a>` + "\n"
 	case TypeHr:
