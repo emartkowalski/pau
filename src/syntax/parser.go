@@ -18,16 +18,6 @@ func NewParser(l *Lexer, filepath string) *Parser {
 	return p
 }
 
-func (p *Parser) nextToken() {
-	p.curTok = p.lexer.NextToken()
-}
-
-func (p *Parser) skipNewLine() {
-	for p.curTok.Type == TokenNewLine {
-		p.nextToken()
-	}
-}
-
 func (n *Node) String() string {
 	if n == nil {
 		return ""
@@ -114,8 +104,10 @@ pre code {
 		return `<a href="` + n.NodeA.Link + `">` + n.NodeA.TitleOfLink + `</a>` + "\n"
 	case TypeHr:
 		return "	<hr>\n"
+	case TypeCode:
+		return "<pre><code>" + n.NodeCode.Val + "	" + "</code></pre>\n"
 	default:
-		return ""
+		return "/* can't compile this part */"
 	}
 }
 
@@ -129,6 +121,7 @@ const (
 	TypeA
 	TypeTextLine
 	TypeHr
+	TypeCode
 )	
 
 type NodeMainHead struct {
@@ -160,6 +153,10 @@ type NodeHr struct {
 	Hr string
 }
 
+type NodeCode struct {
+	Val string
+}
+
 type Node struct {
 	Type    NodeType
 
@@ -171,6 +168,7 @@ type Node struct {
 	NodeA 			  *NodeA
 	NodeTextLine 	  *NodeTextLine
 	NodeHr 			  *NodeHr
+	NodeCode 		  *NodeCode
 
 }
 
@@ -227,7 +225,6 @@ func (p *Parser) errorf(format string, args ...any) error {
 }
 
 func (p *Parser) parseNode() (*Node, error) {
-
 	switch p.curTok.Type {
 	case TokenTag:
 
@@ -248,6 +245,8 @@ func (p *Parser) parseNode() (*Node, error) {
 
 	case TokenText:
 		return p.parseText()
+	case TokenCode:
+		return p.parseCode()
 	default:
 		if p.curTok.Type == TokenIllegal {
 			return nil, p.errorf("it's not closed , got %q", p.curTok.Val)
@@ -348,7 +347,7 @@ func (p *Parser) parseText() (*Node, error) {
 
 	var sb strings.Builder
 
-	for p.curTok.Type != TokenEOF && p.curTok.Type != TokenTag {
+	for p.curTok.Type != TokenEOF && p.curTok.Type != TokenTag && p.curTok.Type != TokenCode {
 		switch p.curTok.Type {
 		case TokenText:
 			_, err := sb.WriteString(p.curTok.Val)
@@ -387,6 +386,15 @@ func (p *Parser) parseText() (*Node, error) {
 	return newTextLine(sb.String()), nil
 }
 
+func (p *Parser) parseCode() (*Node, error) {
+	val := p.curTok.Val
+	p.nextToken()
+	p.skipNewLine()
+
+	return newCode(val), nil
+}
+
+// ======== constructor_zone ========
 func newMainHead(main_text string) *Node {
 	return &Node{
 		Type: TypeMainHead,
@@ -436,5 +444,23 @@ func newHr() *Node {
 	return &Node{
 		Type: TypeHr,
 		NodeHr: &NodeHr{},
+	}
+}
+
+func newCode(val string) *Node {
+	return &Node{
+		Type: TypeCode,
+		NodeCode: &NodeCode{Val: val},
+	}
+}
+
+// ======== helper_zone ========
+func (p *Parser) nextToken() {
+	p.curTok = p.lexer.NextToken()
+}
+
+func (p *Parser) skipNewLine() {
+	for p.curTok.Type == TokenNewLine {
+		p.nextToken()
 	}
 }

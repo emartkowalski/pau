@@ -14,7 +14,7 @@ const (
 	TokenIllegal                  // Unknown/mistakeble character
 	TokenText 					  // text...
 	TokenString 				  // "blablabla it's string"
-
+	TokenCode
 
 	TokenNewLine 				  // '\n'
 

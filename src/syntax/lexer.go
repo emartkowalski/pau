@@ -102,6 +102,25 @@ func (l *Lexer) NextToken() Token {
 
 		val := l.src[startPos:l.pos-1]
 		return Token{Type: TokenTag, Val: "<" + val + ">", Line: l.line, Col: startCol}
+	case '`':
+    	l.advance()
+    	startPos := l.pos
+
+    	for l.pos < len(l.src) && l.src[l.pos] != '`' {
+    		l.advance()
+    	}
+
+    	if l.pos >= len(l.src) || l.src[l.pos] != '`' {
+    		return Token{Type: TokenIllegal, Val: l.src[startPos-1: l.pos], Line: l.line, Col: startCol}
+    	}
+
+    	val := l.src[startPos:l.pos]
+    	if l.pos < len(l.src) && l.src[l.pos] == '`' {
+    		l.advance()
+    	}
+
+    	return Token{Type: TokenCode, Val: val, Line: l.line, Col: startCol}
+
 
 	case '|':
 		l.advance()
