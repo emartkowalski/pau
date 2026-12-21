@@ -54,6 +54,8 @@ pre {
     font-family: Consolas, "Lucida Console", monospace;
     font-size: 14px;
     font-weight: normal;
+    tab-size: 4;
+    -moz-tab-size: 4;
 }
 
 pre code {
