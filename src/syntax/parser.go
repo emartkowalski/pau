@@ -379,7 +379,7 @@ func (p *Parser) parseText() (*Node, error) {
 		case TokenNewLine:
 			p.skipNewLine()
 		case TokenIllegal:
-			return nil, p.errorf("parseText() TokenIllegal %q", p.curTok.Val)
+			return nil, p.errorf("parseText(): are you sure you closed it properly?")
 		default:
 			p.nextToken()
 		}
