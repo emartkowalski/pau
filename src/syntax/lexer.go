@@ -2,6 +2,7 @@ package syntax
 
 import (
 	"strings"
+	// "fmt"
 )
 
 type Lexer struct {
@@ -103,24 +104,31 @@ func (l *Lexer) NextToken() Token {
 		val := l.src[startPos:l.pos-1]
 		return Token{Type: TokenTag, Val: "<" + val + ">", Line: l.line, Col: startCol}
 	case '`':
-    	l.advance()
-    	startPos := l.pos
-
-    	for l.pos < len(l.src) && l.src[l.pos] != '`' {
+    	if l.peek(1) == '`' && l.peek(2) == '`' {
     		l.advance()
-    	}
-
-    	if l.pos >= len(l.src) || l.src[l.pos] != '`' {
-    		return Token{Type: TokenIllegal, Val: l.src[startPos-1: l.pos], Line: l.line, Col: startCol}
-    	}
-
-    	val := l.src[startPos:l.pos]
-    	if l.pos < len(l.src) && l.src[l.pos] == '`' {
     		l.advance()
+    		l.advance()
+
+	    	startPos := l.pos
+
+	    	for l.pos < len(l.src) && l.src[l.pos] != '`' {
+	    		l.advance()
+	    	}
+
+	    	if l.pos >= len(l.src) || l.src[l.pos] != '`' {
+	    		return Token{Type: TokenIllegal, Val: l.src[startPos-1: l.pos], Line: l.line, Col: startCol}
+	    	}
+
+	    	val := l.src[startPos:l.pos]
+	    	if l.pos < len(l.src) && l.src[l.pos] == '`' {
+	    		l.advance()
+	    	}
+
+	    	return Token{Type: TokenCode, Val: val, Line: l.line, Col: startCol}
     	}
-
-    	return Token{Type: TokenCode, Val: val, Line: l.line, Col: startCol}
-
+		l.advance()
+		// fmt.Printf("DEBUG: return TokenIllegal in lexer Line: %d, Col: %d\n", l.line, startCol)
+		return Token{Type: TokenIllegal, Val: "`", Line: l.line, Col: startCol}
 
 	case '|':
 		l.advance()
@@ -188,12 +196,12 @@ func (l *Lexer) skipWhitespace() {
 	}
 }
 
-// func (l *Lexer) peek() byte {
-// 	if l.pos + 1 >= len(l.src) {
-// 		return 0
-// 	}
-// 	return l.src[l.pos+1]
-// }
+func (l *Lexer) peek(x int) byte {
+	if l.pos + x >= len(l.src) {
+		return 0
+	}
+	return l.src[l.pos+x]
+}
 
 // func isAlpha(ch byte) bool {
 // 	return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || ch == '_'

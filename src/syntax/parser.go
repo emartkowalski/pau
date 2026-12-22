@@ -107,7 +107,7 @@ pre code {
 	case TypeHr:
 		return "	<hr>\n"
 	case TypeCode:
-		return "<pre><code>" + n.NodeCode.Val + "	" + "</code></pre>\n"
+		return "<pre><code>" + n.NodeCode.Val + "</code></pre>\n"
 	default:
 		return "/* can't compile this part */"
 	}
@@ -251,7 +251,7 @@ func (p *Parser) parseNode() (*Node, error) {
 		return p.parseCode()
 	default:
 		if p.curTok.Type == TokenIllegal {
-			return nil, p.errorf("it's not closed , got %q", p.curTok.Val)
+			return nil, p.errorf("parseNode(): return TokenIllegal, got %q", p.curTok.Val)
 		}		
 		return nil, p.errorf("unknown node type %q", p.curTok.Val)
 	}
@@ -378,6 +378,8 @@ func (p *Parser) parseText() (*Node, error) {
 
 		case TokenNewLine:
 			p.skipNewLine()
+		case TokenIllegal:
+			return nil, p.errorf("parseText() TokenIllegal %q", p.curTok.Val)
 		default:
 			p.nextToken()
 		}
