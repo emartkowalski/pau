@@ -113,6 +113,16 @@ func (l *Lexer) NextToken() Token {
 	    	startPos := l.pos
 
 	    	for l.pos < len(l.src) {
+	    		if l.src[l.pos] == '\n' {
+	    			l.advance()
+	    			break
+	    		}
+    			l.advance()
+	    	}
+	    	startPosRawCode := l.pos
+
+
+	    	for l.pos < len(l.src) {
 	    		if l.src[l.pos] == '`' && l.peek(1) == '`' && l.peek(2) == '`' {
 	    			break
 	    		}
@@ -124,7 +134,7 @@ func (l *Lexer) NextToken() Token {
 	    		return Token{Type: TokenIllegal, Val: l.src[startPos-3: l.pos], Line: startLine, Col: startCol}
 	    	}
 
-	    	val := l.src[startPos:l.pos]
+	    	val := l.src[startPosRawCode:l.pos]
 	    	l.advance()
 	    	l.advance()
 	    	l.advance()
