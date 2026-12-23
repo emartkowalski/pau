@@ -14,6 +14,9 @@ type Lexer struct {
 }
 
 func NewLexer(src string) *Lexer {
+	// src = strings.TrimPrefix(src, "\ufeff")
+	src = strings.ReplaceAll(src, "\r\n", "\n")
+	src = strings.ReplaceAll(src, "\r", "\n")
 	return &Lexer{
 		src:       src,
 		pos:       0,
@@ -119,9 +122,8 @@ func (l *Lexer) NextToken() Token {
 	    		}
     			l.advance()
 	    	}
+
 	    	startPosRawCode := l.pos
-
-
 	    	for l.pos < len(l.src) {
 	    		if l.src[l.pos] == '`' && l.peek(1) == '`' && l.peek(2) == '`' {
 	    			break

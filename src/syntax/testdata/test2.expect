@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>package main</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        code:not(pre code) {
+            background-color: #c9c9c9; 
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.95em;
+        }
+pre {
+    background-color: #c9c9c9;
+    color: #000000;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #cccccc;
+    overflow-x: auto;
+    font-family: Consolas, "Lucida Console", monospace;
+    font-size: 14px;
+    font-weight: normal;
+    tab-size: 4;
+    -moz-tab-size: 4;
+}
+
+pre code {
+    font-family: inherit;
+    font-weight: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+}
+    </style>
+</head>
+<body leftmargin="250" rightmargin="250" bgcolor="#d3d3d3">
+
+    <h1 align="center">Personal Site</h1>
+    <hr>
+
+	<h2>Navigation</h2>
+<ul>
+	<li><a href="https://en.wikipedia.org/wiki/Internet">Internet</a></li>
+	<li><a href="https://en.wikipedia.org/wiki/Cactus">Cactus</a></li>
+	<li><a href="https://en.wikipedia.org/wiki/Dog">Dogs</a></li>
+	<li><a href="https://en.wikipedia.org/wiki/Cat">Cats</a></li>
+	<li><a href="https://www.wikipedia.org/">https://www.wikipedia.org/</a></li>
+</ul>
+
+	<h2>some text here</h2>
+	<p><b>the first string<br>
+    the second string<br>
+    <br>
+    the end of text...<br>
+    <br>
+    </b></p>
+	<hr>
+<a href="index.html">HOME</a>
+	<p><b>Personal Site | 2090<br>
+    </b></p>
+
+</body>
+</html>

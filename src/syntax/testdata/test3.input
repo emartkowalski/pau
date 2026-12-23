@@ -1,0 +1,32 @@
+Personal Site
+
+<h2> Navigation
+<ul>
+<a> "https://en.wikipedia.org/wiki/Internet" | Internet
+<a> "https://en.wikipedia.org/wiki/Cactus"   | Cactus
+<a> "https://en.wikipedia.org/wiki/Dog"      | Dogs
+<a> "https://en.wikipedia.org/wiki/Cat"      | Cats
+<a> "https://www.wikipedia.org/"
+</ul>
+
+<h2> some text here
+the first string
+the second string
+
+the end of text...
+
+```golang
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+	fmt.Println("hello world")
+}
+```
+
+<hr>
+<a> "index.html" | HOME
+Personal Site | 2090
