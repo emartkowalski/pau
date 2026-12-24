@@ -36,7 +36,10 @@ template :=
         body {
             font-family: Arial, sans-serif;
         }
-
+        ul {
+            margin: 0;
+            padding-left: 1.3em;
+        }
         code:not(pre code) {
             background-color: #c9c9c9; 
             padding: 2px 5px;

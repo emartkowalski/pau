@@ -58,7 +58,6 @@ func TestParseSrcTrue(t *testing.T) {
 			if got != expect {
 				t.Fatalf("\n======== %s ========\n======== input ========\n%s\n======== expect ========\n%s\n======== got ========\n%s",
 					tt, input, expect, got)
-					os.Exit(1)
 			}
 		})
 	}
