@@ -57,6 +57,7 @@ func (l *Lexer) NextToken() Token {
 
 	ch := l.src[l.pos]
 	startCol := l.col
+	startLine := l.line
 
     if ch == '"' {
     	l.advance()
@@ -81,6 +82,24 @@ func (l *Lexer) NextToken() Token {
     	return Token{Type: TokenString, Val: val, Line: l.line, Col: startCol}
     }
 
+    if l.pos > 0 && (l.src[l.pos-1] == ' ' || l.src[l.pos-1] == '\n' || l.src[l.pos-1] == '\t') && ch == '\'' {
+    	l.advance()
+    	startPos := l.pos
+
+    	for l.pos < len(l.src) && l.src[l.pos] != '\n' {
+    		if l.src[l.pos] == '\'' && l.pos+1 < len(l.src) && (l.src[l.pos+1] == ' ' || l.src[l.pos+1] == '\t' || l.src[l.pos+1] == '\n') {
+				val := strings.TrimSpace(l.src[startPos:l.pos])
+				l.advance()
+    			if l.pos+1 < len(l.src) && l.src[l.pos+1] == ' ' || l.src[l.pos+1] == '\t' {
+    				l.advance()
+    			}
+    			return Token{Type: TokenInlineCode, Val: val, Line: startLine, Col: startCol}
+    		}
+
+    		l.advance()
+    	}
+    	return Token{Type: TokenIllegal, Val: l.src[startPos-1:l.pos], Line: startLine, Col: startCol}
+    }
 
     switch ch {
     case '\n':
@@ -156,16 +175,18 @@ func (l *Lexer) NextToken() Token {
 	// Обработка идентификаторов
 	startPos := l.pos
 	for l.pos < len(l.src) && l.src[l.pos] != '\n' {
+		if (l.src[l.pos] == ' ' || l.src[l.pos] == '\t') && l.src[l.pos+1] == '\'' && l.pos+1 < len(l.src) {
+			val := strings.TrimSpace(l.src[startPos:l.pos])
+			if val != "" {
+				return Token{Type: TokenText, Val: val, Line: startLine, Col: startCol}
+			}
+		}
+
 		l.advance()
 	}
 
 	val := strings.TrimSpace(l.src[startPos:l.pos])
-	return Token{
-		Type: TokenText,
-		Val:  val,
-		Line: l.line,
-		Col:  startCol,
-	}
+	return Token{Type: TokenText, Val:  val, Line: l.line, Col:  startCol}
 
 	// if found unknown character
 	// tok := Token{Type: TokenIllegal, Val: string(ch), Line: l.line, Col: startCol}

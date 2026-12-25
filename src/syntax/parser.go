@@ -378,6 +378,22 @@ func (p *Parser) parseText() (*Node, error) {
 				}
 				p.nextToken()
 			}
+		case TokenInlineCode:
+
+			_, err := sb.WriteString("<code>")
+			if err != nil {
+				return nil, p.errorf("%v", err)
+			}
+			_, err = sb.WriteString(p.curTok.Val)
+			if err != nil {
+				return nil, p.errorf("%v", err)
+			}
+			_, err = sb.WriteString("</code>")
+			if err != nil {
+				return nil, p.errorf("%v", err)
+			}
+			p.nextToken()
+
 
 		case TokenNewLine:
 			p.skipNewLine()

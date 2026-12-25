@@ -15,6 +15,7 @@ const (
 	TokenText 					  // text...
 	TokenString 				  // "blablabla it's string"
 	TokenCode
+	TokenInlineCode 			  // 'fmt.Println("hello world!")'
 
 	TokenNewLine 				  // '\n'
 
