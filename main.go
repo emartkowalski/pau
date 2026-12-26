@@ -9,7 +9,7 @@ import (
 	"pau/src/syntax"
 )
 
-var localVersion string = "v0.3.0"
+var localVersion string = "v0.4.0"
 
 func main() {
 

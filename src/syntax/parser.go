@@ -41,11 +41,18 @@ template :=
             padding-left: 1.3em;
         }
         code:not(pre code) {
-            background-color: #c9c9c9; 
-            padding: 2px 5px;
+            background-color: #c9c9c9;
+            color: #000000;
+            padding: 2px 6px;
             border-radius: 4px;
-            font-family: Consolas, monospace;
-            font-size: 0.95em;
+            border: 1px solid #cccccc;
+            font-family: Consolas, "Lucida Console", monospace;
+            font-size: 14px;
+            font-weight: normal;
+            tab-size: 4;
+            -moz-tab-size: 4;
+            white-space: pre;
+            display: inline;
         }
 pre {
     background-color: #c9c9c9;
@@ -394,6 +401,13 @@ func (p *Parser) parseText() (*Node, error) {
 			}
 			p.nextToken()
 
+			if p.curTok.Type == TokenNewLine {
+				_, err := sb.WriteString("\n<br>")
+				if err != nil {
+					return nil, p.errorf("%v", err)
+				}
+				p.nextToken()
+			}
 
 		case TokenNewLine:
 			p.skipNewLine()

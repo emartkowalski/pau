@@ -53,18 +53,20 @@ func TestParseSrcTrue(t *testing.T) {
 				}
 			}
 
-			got := sb.String()
+			got := normalize(sb.String())
 
 			if got != expect {
 				t.Fatalf("\n======== %s ========\n======== input ========\n%s\n======== expect ========\n%s\n======== got ========\n%s",
 					tt, input, expect, got)
+					return
 			}
 		})
 	}
 }
 
 func normalize(s string) string {
-	// s = strings.TrimPrefix(s, "\ufeff")
+	s = strings.TrimPrefix(s, "\ufeff")
+	s = strings.ReplaceAll(s, "\t", "    ")
 	s = strings.ReplaceAll(s, "\r\n", "\n")
 	s = strings.ReplaceAll(s, "\r", "\n")
 	return s

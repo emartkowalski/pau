@@ -14,9 +14,11 @@ type Lexer struct {
 }
 
 func NewLexer(src string) *Lexer {
-	// src = strings.TrimPrefix(src, "\ufeff")
+	src = strings.TrimPrefix(src, "\ufeff")
+	src = strings.ReplaceAll(src, "\t", "    ")
 	src = strings.ReplaceAll(src, "\r\n", "\n")
 	src = strings.ReplaceAll(src, "\r", "\n")
+
 	return &Lexer{
 		src:       src,
 		pos:       0,
