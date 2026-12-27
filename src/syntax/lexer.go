@@ -118,24 +118,19 @@ func (l *Lexer) NextToken() Token {
 
     	startPosRawCode := l.pos
     	for l.pos < len(l.src) {
-			if l.src[l.pos] == '"' && l.src[l.pos+1] == '#' {
+			if l.src[l.pos] == '"' && l.pos+1 < len(l.src) && l.src[l.pos+1] == '#' {
 				l.advance()
 
-				src := ""
-				for l.pos < len(l.src) {
-					if l.src[l.pos] == '#' {
-						src += "#"
-						l.advance()
-
-						if len(src) == len(numberOfSharps) {
-							if l.src[l.pos] != '#' {
-								return Token{Type: TokenCode, Val: l.src[startPosRawCode:l.pos-(len(numberOfSharps)+1)], Line: l.line, Col: l.col}
-							}
-							break
-						}
-					}
+				count := 0
+				for l.pos < len(l.src) && l.src[l.pos] == '#' {
+					count++
+					l.advance()
 				}
 
+				if count == len(numberOfSharps) {
+					return Token{Type: TokenCode, Val: l.src[startPosRawCode:l.pos-(len(numberOfSharps)+1)], Line: l.line, Col: l.col}
+				}
+				continue
 			}
     		l.advance()
     	}
