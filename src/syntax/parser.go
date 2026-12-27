@@ -261,7 +261,7 @@ func (p *Parser) parseNode() (*Node, error) {
 		return p.parseCode()
 	default:
 		if p.curTok.Type == TokenIllegal {
-			return nil, p.errorf("parseNode(): return TokenIllegal, got %q", p.curTok.Val)
+			return nil, p.errorf("parseNode(): return TokenIllegal, got: %s", p.curTok.Val)
 		}		
 		return nil, p.errorf("unknown node type %q", p.curTok.Val)
 	}

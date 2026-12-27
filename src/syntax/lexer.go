@@ -84,6 +84,67 @@ func (l *Lexer) NextToken() Token {
     	return Token{Type: TokenString, Val: val, Line: l.line, Col: startCol}
     }
 
+    if ch == '#' {
+
+		startLine := l.line
+    	startPos := l.pos
+    	// declarationOfRawCode := ""
+    	numberOfSharps := "#"
+
+    	l.advance()
+    	for l.pos < len(l.src) {
+    		if l.src[l.pos] == '#' {
+    			numberOfSharps = numberOfSharps + "#"
+    			l.advance()
+    			continue
+    		}
+    		if l.src[l.pos] == '"' {
+    			l.advance()
+    			// declarationOfRawCode = l.src[startPos:l.pos]
+    			break
+    		}
+
+    		return Token{Type: TokenIllegal, Val: l.src[startPos:l.pos], Line: startLine, Col: startCol}
+    	}
+
+    	// skip the fisrt line after #"
+    	for l.pos < len(l.src) {
+    		if l.src[l.pos] == '\n' {
+    			l.advance()
+    			break
+    		}
+			l.advance()
+    	}
+
+    	startPosRawCode := l.pos
+    	for l.pos < len(l.src) {
+			if l.src[l.pos] == '"' && l.src[l.pos+1] == '#' {
+				l.advance()
+
+				src := ""
+				for l.pos < len(l.src) {
+					if l.src[l.pos] == '#' {
+						src += "#"
+						l.advance()
+
+						if len(src) == len(numberOfSharps) {
+							if l.src[l.pos] != '#' {
+								return Token{Type: TokenCode, Val: l.src[startPosRawCode:l.pos-(len(numberOfSharps)+1)], Line: l.line, Col: l.col}
+							}
+							break
+						}
+					}
+				}
+
+			}
+    		l.advance()
+    	}
+
+    	if l.pos >= len(l.src) {
+    		return Token{Type: TokenIllegal, Val: l.src[startPos:l.pos], Line: startLine, Col: startCol}
+    	}
+    }
+
     if l.pos > 0 && (l.src[l.pos-1] == ' ' || l.src[l.pos-1] == '\n' || l.src[l.pos-1] == '\t') && ch == '\'' {
     	l.advance()
     	startPos := l.pos

@@ -172,6 +172,7 @@ func generate_HTML_File(filePau string) {
 			os.Exit(1)
 		}
 	}
-	fmt.Printf("done! %s\n", fileHTML)
+	fmt.Println("======= done! =======")
+	fmt.Printf("path to file %s\n", fileHTML)
 
 }
