@@ -183,46 +183,44 @@ func (l *Lexer) NextToken() Token {
 
 		val := l.src[startPos:l.pos-1]
 		return Token{Type: TokenTag, Val: "<" + val + ">", Line: l.line, Col: startCol}
-	case '`':
-    	if l.peek(1) == '`' && l.peek(2) == '`' {
-    		l.advance()
-    		l.advance()
-    		l.advance()
+	// case '`':
+    // 	if l.peek(1) == '`' && l.peek(2) == '`' {
+    // 		l.advance()
+    // 		l.advance()
+    // 		l.advance()
 
-    		startLine := l.line
-	    	startPos := l.pos
+    // 		startLine := l.line
+	//     	startPos := l.pos
 
-	    	for l.pos < len(l.src) {
-	    		if l.src[l.pos] == '\n' {
-	    			l.advance()
-	    			break
-	    		}
-    			l.advance()
-	    	}
+	//     	for l.pos < len(l.src) {
+	//     		if l.src[l.pos] == '\n' {
+	//     			l.advance()
+	//     			break
+	//     		}
+    // 			l.advance()
+	//     	}
 
-	    	startPosRawCode := l.pos
-	    	for l.pos < len(l.src) {
-	    		if l.src[l.pos] == '`' && l.peek(1) == '`' && l.peek(2) == '`' {
-	    			break
-	    		}
-	    		l.advance()
-	    	}
+	//     	startPosRawCode := l.pos
+	//     	for l.pos < len(l.src) {
+	//     		if l.src[l.pos] == '`' && l.peek(1) == '`' && l.peek(2) == '`' {
+	//     			break
+	//     		}
+	//     		l.advance()
+	//     	}
 
-	    	if l.pos >= len(l.src) {
-	    		// fmt.Printf("Debug lexer TokenIllegal: Line: %d, Col: %d\n", startLine, startCol)
-	    		return Token{Type: TokenIllegal, Val: l.src[startPos-3: l.pos], Line: startLine, Col: startCol}
-	    	}
+	//     	if l.pos >= len(l.src) {
+	//     		return Token{Type: TokenIllegal, Val: l.src[startPos-3: l.pos], Line: startLine, Col: startCol}
+	//     	}
 
-	    	val := l.src[startPosRawCode:l.pos]
-	    	l.advance()
-	    	l.advance()
-	    	l.advance()
+	//     	val := l.src[startPosRawCode:l.pos]
+	//     	l.advance()
+	//     	l.advance()
+	//     	l.advance()
 
-	    	return Token{Type: TokenCode, Val: val, Line: l.line, Col: startCol}
-    	}
-		l.advance()
-		// fmt.Printf("DEBUG: return TokenIllegal in lexer Line: %d, Col: %d\n", l.line, startCol)
-		return Token{Type: TokenIllegal, Val: "`", Line: l.line, Col: startCol}
+	//     	return Token{Type: TokenCode, Val: val, Line: l.line, Col: startCol}
+    // 	}
+	// 	l.advance()
+	// 	return Token{Type: TokenIllegal, Val: "`", Line: l.line, Col: startCol}
 
 	case '|':
 		l.advance()

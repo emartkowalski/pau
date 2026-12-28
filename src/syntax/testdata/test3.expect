@@ -50,51 +50,13 @@ pre code {
 </head>
 <body leftmargin="250" rightmargin="250" bgcolor="#d3d3d3">
 
-    <h1 align="center">Personal Site</h1>
+    <h1 align="center">bblabla</h1>
     <hr>
 
-	<h2>Navigation</h2>
-<ul>
-	<li><a href="https://en.wikipedia.org/wiki/Internet">Internet</a></li>
-	<li><a href="https://en.wikipedia.org/wiki/Cactus">Cactus</a></li>
-	<li><a href="https://en.wikipedia.org/wiki/Dog">Dogs</a></li>
-	<li><a href="https://en.wikipedia.org/wiki/Cat">Cats</a></li>
-	<li><a href="https://www.wikipedia.org/">https://www.wikipedia.org/</a></li>
-</ul>
-
-	<h2>some text here</h2>
-	<p><b>the first string<br>
-    the second string<br>
-    <br>
-    the end of text...<br>
-    <br>
-    </b></p>
-<pre><code>package main
-
-import (
-	"fmt"
-)
-
-func main() {
-	fmt.Println("hello world")
-}
+<pre><code>hi! how are you?
+i'am nice, how are you?
+me too!
 </code></pre>
-	<p><b>blbblblbl dlf<br>
-    </b></p>
-<pre><code>package main
-
-import (
-	"fmt"
-)
-
-func main() {
-	fmt.Println("hello world")
-}
-</code></pre>
-	<hr>
-<a href="index.html">HOME</a>
-	<p><b>Personal Site | 2090<br>
-    </b></p>
 
 </body>
 </html>

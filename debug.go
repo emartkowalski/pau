@@ -27,11 +27,17 @@ func main() {
 	}
 
 	for _, node := range nodes {
+		
+		switch node.Type {
+		case syntax.TypeTextLine:
+			fmt.Println("======= debug =======")
+			fmt.Print(node.NodeTextLine.Line)
+			fmt.Println("======= EOF =======")
 
-		if node.Type == syntax.TypeCode {
+		case syntax.TypeCode:
 			fmt.Println("======= debug =======")
 			fmt.Print(node.NodeCode.Val)
-			fmt.Println("======= EOF =======")
+			fmt.Println("======= EOF =======")		
 
 		}
 	}
