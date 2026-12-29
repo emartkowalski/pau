@@ -183,59 +183,35 @@ func (l *Lexer) NextToken() Token {
 
 		val := l.src[startPos:l.pos-1]
 		return Token{Type: TokenTag, Val: "<" + val + ">", Line: l.line, Col: startCol}
-	// case '`':
-    // 	if l.peek(1) == '`' && l.peek(2) == '`' {
-    // 		l.advance()
-    // 		l.advance()
-    // 		l.advance()
-
-    // 		startLine := l.line
-	//     	startPos := l.pos
-
-	//     	for l.pos < len(l.src) {
-	//     		if l.src[l.pos] == '\n' {
-	//     			l.advance()
-	//     			break
-	//     		}
-    // 			l.advance()
-	//     	}
-
-	//     	startPosRawCode := l.pos
-	//     	for l.pos < len(l.src) {
-	//     		if l.src[l.pos] == '`' && l.peek(1) == '`' && l.peek(2) == '`' {
-	//     			break
-	//     		}
-	//     		l.advance()
-	//     	}
-
-	//     	if l.pos >= len(l.src) {
-	//     		return Token{Type: TokenIllegal, Val: l.src[startPos-3: l.pos], Line: startLine, Col: startCol}
-	//     	}
-
-	//     	val := l.src[startPosRawCode:l.pos]
-	//     	l.advance()
-	//     	l.advance()
-	//     	l.advance()
-
-	//     	return Token{Type: TokenCode, Val: val, Line: l.line, Col: startCol}
-    // 	}
-	// 	l.advance()
-	// 	return Token{Type: TokenIllegal, Val: "`", Line: l.line, Col: startCol}
 
 	case '|':
 		l.advance()
 		return Token{Type: TokenAnd, Val: "|", Line: l.line, Col: startCol}
 	}
 
-	// handle identifiers
-	// Обработка идентификаторов
+	// parse literal of textline
 	startPos := l.pos
 	for l.pos < len(l.src) && l.src[l.pos] != '\n' {
+
+		// stop pasring if see inlineCode
 		if (l.src[l.pos] == ' ' || l.src[l.pos] == '\t') && l.src[l.pos+1] == '\'' && l.pos+1 < len(l.src) {
 			val := strings.TrimSpace(l.src[startPos:l.pos])
 			if val != "" {
 				return Token{Type: TokenText, Val: val, Line: startLine, Col: startCol}
 			}
+		}
+
+		if l.src[l.pos] == '[' {
+			val := strings.TrimSpace(l.src[startPos:l.pos])
+			if val != "" {
+				return Token{Type: TokenText, Val: val, Line: startLine, Col: startCol}
+			}
+
+			tokenOfInlineLink, isInlineLink := l.parseInlineLink()
+			if isInlineLink {
+				return tokenOfInlineLink
+			}
+
 		}
 
 		l.advance()
@@ -300,3 +276,45 @@ func (l *Lexer) peek(x int) byte {
 // func isAlpha(ch byte) bool {
 // 	return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || ch == '_'
 // }
+
+func (l *Lexer) parseInlineLink() (Token, bool) {
+
+	if l.src[l.pos] == '[' {
+
+		i := 1
+		for l.peek(i) != ']' {
+			if l.peek(i) == '\n' || l.peek(i) == 0 {
+				return Token{}, false
+			}
+			i++
+		}
+		inlineLinkUrl := l.src[l.pos+1:l.pos+i]
+		i++ // skip ']'
+
+
+		if l.peek(i) != '(' {
+			return Token{}, false
+		}
+		i++ // skip '('
+
+		startInlineLinkText := l.pos+i
+		for l.peek(i) != ')' {
+			if l.peek(i) == '\n' || l.peek(i) == 0 {
+				return Token{}, false
+			}
+			i++
+		}
+		endInlineLinkText := l.pos+i
+		inlineLinkText := l.src[startInlineLinkText:endInlineLinkText]
+		i++ // skip ')'
+
+		total := i
+	    for j := 0; j < total; j++ {
+	        l.advance()
+	    }
+
+	    return Token{Type: TokenInlineLink, Val: inlineLinkUrl, ExtraVal: inlineLinkText, Line: l.line, Col: 0}, true
+	}
+
+	return Token{}, false
+}

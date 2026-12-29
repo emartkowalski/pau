@@ -4,7 +4,8 @@ type TokenType int
 
 type Token struct {
 	Type TokenType
-	Val  string
+	Val  	   string
+	ExtraVal   string
 	Line int
 	Col  int
 }
@@ -16,6 +17,7 @@ const (
 	TokenString 				  // "blablabla it's string"
 	TokenCode
 	TokenInlineCode 			  // 'fmt.Println("hello world!")'
+	TokenInlineLink 			  // [url](text)
 
 	TokenNewLine 				  // '\n'
 
