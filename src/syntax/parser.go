@@ -259,6 +259,11 @@ func (p *Parser) parseNode() (*Node, error) {
 		return p.parseText()
 	case TokenCode:
 		return p.parseCode()
+	// case TokenInlineLink:
+
+	// 	str := "<a href=\"" + p.curTok.Val + "\">" + p.curTok.ExtraVal + "</a>"
+	// 	// return 
+	// 	p.nextToken()
 	default:
 		if p.curTok.Type == TokenIllegal {
 			return nil, p.errorf("parseNode(): return TokenIllegal, got: %s", p.curTok.Val)
@@ -408,6 +413,15 @@ func (p *Parser) parseText() (*Node, error) {
 				}
 				p.nextToken()
 			}
+		case TokenInlineLink:
+		    str := "<a href=\"" + p.curTok.Val + "\">" + p.curTok.ExtraVal + "</a>"
+			_, err := sb.WriteString(str)
+			if err != nil {
+				return nil, p.errorf("%v", err)
+			}
+		    p.nextToken()
+		    // p.skipNewLine()
+		    // return newTextLine(str), nil
 
 		case TokenNewLine:
 			p.skipNewLine()
