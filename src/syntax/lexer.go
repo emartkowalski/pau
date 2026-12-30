@@ -305,7 +305,11 @@ func (l *Lexer) parseInlineLink() (Token, bool) {
 			i++
 		}
 		endInlineLinkText := l.pos+i
-		inlineLinkText := l.src[startInlineLinkText:endInlineLinkText]
+		// inlineLinkText := 
+		inlineLinkText := strings.TrimSpace(l.src[startInlineLinkText:endInlineLinkText])
+		if inlineLinkText == "" {
+			inlineLinkText += inlineLinkUrl
+		}
 		i++ // skip ')'
 
 		total := i
