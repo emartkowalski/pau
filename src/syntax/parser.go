@@ -414,14 +414,12 @@ func (p *Parser) parseText() (*Node, error) {
 				p.nextToken()
 			}
 		case TokenInlineLink:
-		    str := "<a href=\"" + p.curTok.Val + "\">" + p.curTok.ExtraVal + "</a>"
+		    str := " <a href=\"" + p.curTok.Val + "\">" + p.curTok.ExtraVal + "</a> "
 			_, err := sb.WriteString(str)
 			if err != nil {
 				return nil, p.errorf("%v", err)
 			}
 		    p.nextToken()
-		    // p.skipNewLine()
-		    // return newTextLine(str), nil
 
 		case TokenNewLine:
 			p.skipNewLine()
