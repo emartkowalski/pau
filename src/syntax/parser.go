@@ -90,26 +90,6 @@ pre code {
 
 	case TypeHead2:
 		return "	" + "<h2>" + n.NodeHead2.TagTitle + "</h2>\n"
-	case TypeUl:
-		if n.NodeUl.Nodes == nil {
-			return "\n"
-		}
-		var sb strings.Builder
-
-		sb.WriteString("<ul>")
-
-		for _, node := range n.NodeUl.Nodes {
-
-			if node.Type == TypeA {
-				sb.WriteString("\n	<li>")
-				sb.WriteString(strings.ReplaceAll(node.String(), "\n", ""))
-				sb.WriteString("</li>")
-			}
-		}
-
-		sb.WriteString("\n</ul>\n\n")
-		return sb.String()
-
 	case TypeTextLine:
 		return "	" + "<p><b>" + n.NodeTextLine.Line + "</b></p>\n"
 	case TypeA:
@@ -129,7 +109,6 @@ const (
 	TypeTemplateFloor
 
 	TypeHead2
-	TypeUl
 	TypeA
 	TypeTextLine
 	TypeHr
@@ -146,10 +125,6 @@ type NodeTemplateFloor struct {
 
 type NodeHead2 struct {
 	TagTitle string
-}
-
-type NodeUl struct {
-	Nodes []*Node
 }
 
 type NodeA struct {
@@ -176,7 +151,6 @@ type Node struct {
 	NodeTemplateFloor *NodeTemplateFloor
 
 	NodeHead2 		  *NodeHead2
-	NodeUl 			  *NodeUl
 	NodeA 			  *NodeA
 	NodeTextLine 	  *NodeTextLine
 	NodeHr 			  *NodeHr
@@ -243,8 +217,6 @@ func (p *Parser) parseNode() (*Node, error) {
 		switch p.curTok.Val {
 		case "<h2>":
 			return p.parseHead2()
-		case "<ul>":
-			return p.parseUl()
 		case "<a>":
 			return p.parseA()
 		case "<hr>":
@@ -259,11 +231,6 @@ func (p *Parser) parseNode() (*Node, error) {
 		return p.parseText()
 	case TokenCode:
 		return p.parseCode()
-	// case TokenInlineLink:
-
-	// 	str := "<a href=\"" + p.curTok.Val + "\">" + p.curTok.ExtraVal + "</a>"
-	// 	// return 
-	// 	p.nextToken()
 	default:
 		if p.curTok.Type == TokenIllegal {
 			return nil, p.errorf("parseNode(): return TokenIllegal, got: %s", p.curTok.Val)
@@ -284,49 +251,6 @@ func (p *Parser) parseHead2() (*Node, error) {
 	p.skipNewLine()
 	
 	return newHead2(strings.TrimSpace(text)), nil
-}
-
-func (p *Parser) parseUl() (*Node, error) {
-	p.nextToken()
-	p.skipNewLine()
-
-	Ul := new(NodeUl)
-
-	for p.curTok.Val != "</ul>" || p.curTok.Type != TokenEOF {
-
-		line := p.lexer.CurrentLine(p.curTok.Line)
-		for i := 0; i < len(line); i++ {
-
-			switch p.curTok.Type {
-			case TokenTag:
-
-				switch p.curTok.Val {
-				case "<a>":
-					node, err := p.parseA()
-					if err != nil {
-						return nil, p.errorf("%v", err)
-					}
-
-					Ul.Nodes = append(Ul.Nodes, node)
-				case "</ul>":
-					p.nextToken()
-					p.skipNewLine()
-
-					return newUl(Ul.Nodes), nil
-				default:
-					return nil, p.errorf("there is no tag inside <ul>")
-				}
-			case TokenText:
-				return nil, p.errorf("inside of <ul> you can't use text")
-			default:
-				return nil, p.errorf("there is no tag like this one %q", p.curTok.Val)
-			}
-		}
-	}
-
-	p.skipNewLine()
-
-	return newUl(Ul.Nodes), nil
 }
 
 func (p *Parser) parseA() (*Node, error) {
@@ -465,13 +389,6 @@ func newHead2(tagTitle string) *Node {
 	return &Node{
 		Type: TypeHead2,
 		NodeHead2: &NodeHead2{TagTitle: tagTitle},
-	}
-}
-
-func newUl(nodes []*Node) *Node {
-	return &Node{
-		Type: TypeUl,
-		NodeUl: &NodeUl{Nodes: nodes},
 	}
 }
 
