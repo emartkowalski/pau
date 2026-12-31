@@ -54,11 +54,11 @@ pre code {
     <hr>
 
 	<h2>Navigation</h2>
-<a href="https://en.wikipedia.org/wiki/Internet">Internet</a>
-<a href="https://en.wikipedia.org/wiki/Cactus">Cactus</a>
-<a href="https://en.wikipedia.org/wiki/Dog">Dogs</a>
-<a href="https://en.wikipedia.org/wiki/Cat">Cats</a>
-<a href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
+	<a href="https://en.wikipedia.org/wiki/Internet">Internet<br></a>
+	<a href="https://en.wikipedia.org/wiki/Cactus">Cactus<br></a>
+	<a href="https://en.wikipedia.org/wiki/Dog">Dogs<br></a>
+	<a href="https://en.wikipedia.org/wiki/Cat">Cats<br></a>
+	<a href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
 	<h2>some text here</h2>
 	<p><b>the first string<br>
     the second string<br>
@@ -67,7 +67,7 @@ pre code {
     <br>
     </b></p>
 	<hr>
-<a href="index.html">HOME</a>
+	<a href="index.html">HOME<br></a>
 	<p><b>Personal Site | 2090<br>
     </b></p>
 

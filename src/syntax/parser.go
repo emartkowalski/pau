@@ -93,7 +93,7 @@ pre code {
 	case TypeTextLine:
 		return "	" + "<p><b>" + n.NodeTextLine.Line + "</b></p>\n"
 	case TypeA:
-		return `<a href="` + n.NodeA.Link + `">` + n.NodeA.TitleOfLink + `</a>` + "\n"
+		return "	" + `<a href="` + n.NodeA.Link + `">` + n.NodeA.TitleOfLink + `</a>` + "\n"
 	case TypeHr:
 		return "	<hr>\n"
 	case TypeCode:
@@ -271,14 +271,14 @@ func (p *Parser) parseA() (*Node, error) {
 	}
 
 	if p.curTok.Type == TokenText {
-		A.TitleOfLink = p.curTok.Val
+		A.TitleOfLink = p.curTok.Val + "<br>"
 		p.nextToken()
 	} else if p.curTok.Type == TokenNewLine {
 		A.TitleOfLink = A.Link
 	} else {
 		return nil, p.errorf("expected text for link, got %q", p.curTok.Val)
 	}
-	
+
 	p.skipNewLine()
 
 	return newA(A.Link, A.TitleOfLink), nil
