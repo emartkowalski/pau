@@ -122,8 +122,17 @@ func (l *Lexer) NextToken() Token {
 					l.advance()
 				}
 
+				posBeforeNewline := l.pos
 				if count == len(numberOfSharps) {
-					return Token{Type: TokenCode, Val: l.src[startPosRawCode:l.pos-(len(numberOfSharps)+1)], Line: l.line, Col: l.col}
+					for l.pos < len(l.src) {
+						if l.src[l.pos] == '\n' {
+							l.advance()
+							break
+						}
+						l.advance()
+					}
+
+					return Token{Type: TokenCode, Val: l.src[startPosRawCode:posBeforeNewline-(len(numberOfSharps)+1)], Line: l.line, Col: l.col}
 				}
 				continue
 			}

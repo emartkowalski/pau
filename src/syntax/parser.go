@@ -70,6 +70,7 @@ template :=
             display: inline;
         }
 pre {
+    margin: 1em 0 0 0;
     background-color: #c9c9c9;
     color: #000000;
     padding: 20px;
@@ -114,7 +115,7 @@ pre code {
 	case TypeHr:
 		return "	<hr>\n"
 	case TypeCode:
-		return "<pre><code>" + n.NodeCode.Val + "</code></pre>\n"
+		return "<pre><code>" + n.NodeCode.Val + "</code></pre>\n" + n.NodeCode.ExtraVal
 	default:
 		return "/* can't compile this part */"
 	}
@@ -163,9 +164,9 @@ type NodeHr struct {
 }
 
 type NodeCode struct {
-	Val string
+	Val 	 string
+	ExtraVal string
 }
-
 
 type Node struct {
 	Type    NodeType
@@ -258,12 +259,15 @@ func (p *Parser) parseNode() (*Node, error) {
 	case TokenInlineLink:
 	    str := "<b>" + " <a href=\"" + p.curTok.Val + "\">" + p.curTok.ExtraVal
 	    p.nextToken()
+	    str += "</a> </b>\n"
 
 	    if p.curTok.Type == TokenNewLine {
-	    	// str += "<br>"
 	    	p.nextToken()
+	    	if p.curTok.Type == TokenNewLine {
+		    	str += "<p>&nbsp;</p>\n"
+	    		p.nextToken()
+	    	}
 	    }
-	    str += "</a> </b>\n"
 		p.skipNewLine()
 
 		return newInlineLink(str), nil
@@ -411,9 +415,15 @@ func (p *Parser) parseText() (*Node, error) {
 func (p *Parser) parseCode() (*Node, error) {
 	val := p.curTok.Val
 	p.nextToken()
+	extraVal := ""
+
+	if p.curTok.Type == TokenNewLine {
+		p.nextToken()
+		extraVal = "<p>&nbsp;</p>\n"
+	}
 	p.skipNewLine()
 
-	return newCode(val), nil
+	return newCode(val, extraVal), nil
 }
 
 // ======== constructor_zone ========
@@ -469,10 +479,10 @@ func newHr() *Node {
 	}
 }
 
-func newCode(val string) *Node {
+func newCode(val string, extraVal string) *Node {
 	return &Node{
 		Type: TypeCode,
-		NodeCode: &NodeCode{Val: val},
+		NodeCode: &NodeCode{Val: val, ExtraVal: extraVal},
 	}
 }
 
