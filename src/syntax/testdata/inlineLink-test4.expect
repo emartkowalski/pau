@@ -11,6 +11,24 @@
             margin: 0;
             padding-left: 1.3em;
         }
+        h2 {
+            margin-bottom: 0;
+        }
+        p {
+            margin: 0;
+        }
+        hr {
+            margin-top: 1em;
+        }
+        a,
+        a:link,
+        a:visited,
+        a:hover,
+        a:active,
+        a:focus {
+          color: #0000ff;
+          text-decoration: none;
+        }
         code:not(pre code) {
             background-color: #c9c9c9;
             color: #000000;
@@ -26,6 +44,7 @@
             display: inline;
         }
 pre {
+    margin: 1em 0 0 0;
     background-color: #c9c9c9;
     color: #000000;
     padding: 20px;
@@ -56,7 +75,8 @@ pre code {
 	<p><b>вот типо тут текст блала текст и вот пример ссылки <a href="https://en.wikipedia.org/wiki/Cactus">checktext</a> думаю так норм будет<br>
     вот типо тут текст блала текст и вот пример ссылки <a href="https://en.wikipedia.org/wiki/Cactus">https://en.wikipedia.org/wiki/Cactus</a> думаю так норм будет<br>
     <br>
-    just text</b></p>
+    just text
+	</b></p>
 
 </body>
 </html>

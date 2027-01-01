@@ -46,6 +46,9 @@ template :=
         p {
             margin: 0;
         }
+        hr {
+            margin-top: 1em;
+        }
         a,
         a:link,
         a:visited,
