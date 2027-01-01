@@ -42,11 +42,6 @@ func (l *Lexer) CurrentLine(targetLine int) string {
 		}
 	}
 	
-	// Если это последняя строка файла (без \n в конце)
-	if line == targetLine {
-		return strings.TrimRight(l.src[start:], "\r")
-	}
-	
 	return ""
 }
 

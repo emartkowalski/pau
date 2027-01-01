@@ -91,9 +91,11 @@ pre code {
 	case TypeHead2:
 		return "	" + "<h2>" + n.NodeHead2.TagTitle + "</h2>\n"
 	case TypeTextLine:
-		return "	" + "<p><b>" + n.NodeTextLine.Line + "</b></p>\n"
+		return "	" + "<p><b>" + n.NodeTextLine.Line + "\n	</b></p>\n"
 	case TypeA:
 		return "	" + `<a href="` + n.NodeA.Link + `">` + n.NodeA.TitleOfLink + `</a>` + "\n"
+	case TypeInlineLink:
+		return n.NodeInlineLink.Val
 	case TypeHr:
 		return "	<hr>\n"
 	case TypeCode:
@@ -110,6 +112,7 @@ const (
 
 	TypeHead2
 	TypeA
+	TypeInlineLink
 	TypeTextLine
 	TypeHr
 	TypeCode
@@ -132,6 +135,10 @@ type NodeA struct {
 	TitleOfLink string
 }
 
+type NodeInlineLink struct {
+	Val string
+}
+
 type NodeTextLine struct {
 	Line string
 }
@@ -144,6 +151,7 @@ type NodeCode struct {
 	Val string
 }
 
+
 type Node struct {
 	Type    NodeType
 
@@ -152,6 +160,7 @@ type Node struct {
 
 	NodeHead2 		  *NodeHead2
 	NodeA 			  *NodeA
+	NodeInlineLink    *NodeInlineLink
 	NodeTextLine 	  *NodeTextLine
 	NodeHr 			  *NodeHr
 	NodeCode 		  *NodeCode
@@ -231,11 +240,23 @@ func (p *Parser) parseNode() (*Node, error) {
 		return p.parseText()
 	case TokenCode:
 		return p.parseCode()
+	case TokenInlineLink:
+	    str := "<b>" + " <a href=\"" + p.curTok.Val + "\">" + p.curTok.ExtraVal
+	    p.nextToken()
+
+	    if p.curTok.Type == TokenNewLine {
+	    	// str += "<br>"
+	    	p.nextToken()
+	    }
+	    str += "</a> </b>\n"
+		p.skipNewLine()
+
+		return newInlineLink(str), nil
 	default:
 		if p.curTok.Type == TokenIllegal {
 			return nil, p.errorf("parseNode(): return TokenIllegal, got: %s", p.curTok.Val)
 		}		
-		return nil, p.errorf("unknown node type %q", p.curTok.Val)
+		return nil, p.errorf("parseNode(): unknown node type: %q", p.curTok.Val)
 	}
 }
 
@@ -338,12 +359,25 @@ func (p *Parser) parseText() (*Node, error) {
 				p.nextToken()
 			}
 		case TokenInlineLink:
-		    str := " <a href=\"" + p.curTok.Val + "\">" + p.curTok.ExtraVal + "</a> "
+		    str := " <a href=\"" + p.curTok.Val + "\">" + p.curTok.ExtraVal
 			_, err := sb.WriteString(str)
 			if err != nil {
 				return nil, p.errorf("%v", err)
 			}
 		    p.nextToken()
+
+		    if p.curTok.Type == TokenNewLine {
+    			_, err := sb.WriteString("<br>")
+				if err != nil {
+					return nil, p.errorf("%v", err)
+				}
+		    	p.nextToken()
+		    }
+
+			_, err = sb.WriteString("</a> ")
+			if err != nil {
+				return nil, p.errorf("%v", err)
+			}
 
 		case TokenNewLine:
 			p.skipNewLine()
@@ -396,6 +430,13 @@ func newA(link string, titleOfLink string) *Node {
 	return &Node{
 		Type: TypeA,
 		NodeA: &NodeA{Link: link, TitleOfLink: titleOfLink},
+	}
+}
+
+func newInlineLink(val string) *Node {
+	return &Node{
+		Type: TypeInlineLink,
+		NodeInlineLink: &NodeInlineLink{Val: val},
 	}
 }
 
