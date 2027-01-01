@@ -40,6 +40,15 @@ template :=
             margin: 0;
             padding-left: 1.3em;
         }
+        a,
+        a:link,
+        a:visited,
+        a:hover,
+        a:active,
+        a:focus {
+          color: #0000ff; /* голубой */
+          text-decoration: none; /* опционально */
+        }
         code:not(pre code) {
             background-color: #c9c9c9;
             color: #000000;
